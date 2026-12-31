@@ -62,6 +62,40 @@ const strictParsingTests: Array<[string, string, any]> = [
         },
     ],
     [
+        'should parse arbitrary equality in both a version specifier and an environment marker',
+        'pkg===1.0; python_version === "3.11"',
+        {
+            data: {
+                type: 'ProjectName',
+                name: {
+                    data: 'pkg',
+                    location: { startIdx: 0, endIdx: 3 },
+                },
+                versionSpec: [
+                    {
+                        data: {
+                            operator: {
+                                data: '===',
+                                location: { startIdx: 3, endIdx: 6 },
+                            },
+                            version: {
+                                data: '1.0',
+                                location: { startIdx: 6, endIdx: 9 },
+                            },
+                        },
+                        location: { startIdx: 3, endIdx: 9 },
+                    },
+                ],
+                extras: undefined,
+                environmentMarkerTree: {
+                    data: { left: 'python_version', operator: '===', right: '"3.11"' },
+                    location: { startIdx: 11, endIdx: 36 },
+                },
+            },
+            location: { startIdx: 0, endIdx: 36 },
+        },
+    ],
+    [
         'should parse a parenthesized version matching name-based project requirement',
         'pip ( == 22.0.2 )',
         {

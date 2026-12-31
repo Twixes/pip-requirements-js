@@ -92,7 +92,7 @@ PEP508 {
                   | VersionMany -- direct
     VersionMany   = ListOf<VersionOne, ",">
     VersionOne    = versionCmp version
-    versionCmp    = "<=" | "<" | "!=" | "==" | ">=" | ">" | "~=" | "==="
+    versionCmp    = "<=" | "<" | "!=" | "===" | "==" | ">=" | ">" | "~="
     version       = (alnum | "-" | "_" | "." | "*" | "+" | "!" )+
 
     comment = "#" (~"\n" any)*
